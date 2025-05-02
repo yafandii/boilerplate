@@ -5,4 +5,6 @@ class HomeEvent extends Equatable {
   List<Object?> get props => [];
 }
 
+class HomeInitialEvent extends HomeEvent {}
+
 class GetProductsEvent extends HomeEvent {}

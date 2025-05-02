@@ -10,7 +10,7 @@ part of 'product_remote.dart';
 
 class _ProductRemote implements ProductRemote {
   _ProductRemote(this._dio, {this.baseUrl, this.errorLogger}) {
-    baseUrl ??= 'https://fakestoreapi.com';
+    baseUrl ??= 'https://dummyjson.com';
   }
 
   final Dio _dio;
@@ -20,25 +20,25 @@ class _ProductRemote implements ProductRemote {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<ProductsModel> getProducts() async {
+  Future<ProductsModels> getProducts() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ProductsModel>(
+    final _options = _setStreamType<ProductsModels>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/product',
+            '/products',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ProductsModel _value;
+    late ProductsModels _value;
     try {
-      _value = ProductsModel.fromJson(_result.data!);
+      _value = ProductsModels.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

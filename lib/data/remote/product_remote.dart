@@ -6,10 +6,14 @@ import 'package:retrofit/http.dart';
 
 part 'product_remote.g.dart';
 
-@RestApi(baseUrl: "https://fakestoreapi.com")
+@RestApi(baseUrl: "https://dummyjson.com")
 abstract class ProductRemote {
-  factory ProductRemote(Dio dio,
-      {String baseUrl, ParseErrorLogger errorLogger}) = _ProductRemote;
-  @GET('/product')
-  Future<ProductsModel> getProducts();
+  factory ProductRemote(
+    Dio dio, {
+    String baseUrl,
+    ParseErrorLogger errorLogger,
+  }) = _ProductRemote;
+
+  @GET('/products')
+  Future<ProductsModels> getProducts();
 }

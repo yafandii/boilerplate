@@ -3,6 +3,7 @@ import 'package:boilerplate/data/constant/app_string.dart';
 import 'package:boilerplate/injection.dart';
 import 'package:boilerplate/presentation/home.dart/bloc/home_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeScreen extends StatefulWidget {
   static const routeName = '/home';
@@ -30,7 +31,14 @@ class _HomeScreenState extends State<HomeScreen> {
         appBar: AppBar(
           title: const Text('Boilerplate'),
         ),
-        body: const Center(child: Text('Hello World!!')),
+        body: BlocConsumer<HomeBloc, HomeState>(
+          bloc: _homeBloc,
+          listener: (context, state) {},
+          builder: (context, state) {
+            return Center(
+                child: Text('Hello World!! ${state.products.length}'));
+          },
+        ),
       ),
     );
   }
