@@ -1,6 +1,6 @@
 import 'package:boilerplate/data/constant/app_assets.dart';
 import 'package:boilerplate/data/constant/app_color.dart';
-import 'package:boilerplate/presentation/onboarding/onboarding.dart';
+import 'package:boilerplate/presentation/onboarding/onboarding_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 

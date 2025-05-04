@@ -1,6 +1,7 @@
 import 'package:boilerplate/data/constant/app_assets.dart';
 import 'package:boilerplate/data/constant/app_color.dart';
 import 'package:boilerplate/data/constant/app_font.dart';
+import 'package:boilerplate/presentation/auth/login/login_screen.dart';
 import 'package:boilerplate/presentation/global_widget/button/base_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -43,9 +44,9 @@ class _OnboardingState extends State<Onboarding> {
                       .fadeIn() // uses `Animate.defaultDuration`
                       .scale() // inherits duration from fadeIn
                       .move(
-                          delay: 300.ms,
+                          delay: 200.ms,
                           duration:
-                              600.ms) // runs after the above w/new duration
+                              400.ms) // runs after the above w/new duration
                       .blurXY(begin: 3, end: 0, duration: 600.ms),
                 ],
               ),
@@ -55,7 +56,8 @@ class _OnboardingState extends State<Onboarding> {
               child: BaseButton(
                 title: "Get Started",
                 color: AppColor.primaryColor,
-                onTap: () {},
+                onTap: () =>
+                    Navigator.pushNamed(context, LoginScreen.routeName),
               ),
             ),
             const SizedBox(height: 32),
