@@ -1,3 +1,4 @@
+import 'package:boilerplate/data/constant/app_assets.dart';
 import 'package:boilerplate/data/constant/app_env.dart';
 import 'package:boilerplate/data/constant/app_string.dart';
 import 'package:boilerplate/domain/routes/app_route.dart';
@@ -14,6 +15,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: AppEnvironment.env == AppString.appDev,
       theme: ThemeData(
         primarySwatch: Colors.blue,
+        fontFamily: AppAssets.urbanist,
       ),
       initialRoute: SplashScreen.routeName,
       onGenerateRoute: AppRoute.generateRoute,

@@ -1,6 +1,7 @@
 import 'package:boilerplate/injection.dart';
 import 'package:boilerplate/presentation/home.dart/bloc/home_bloc.dart';
 import 'package:boilerplate/presentation/home.dart/home_screen.dart';
+import 'package:boilerplate/presentation/onboarding/onboarding.dart';
 import 'package:boilerplate/presentation/splash_screen/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,6 +19,10 @@ class AppRoute {
             create: (_) => getIt<HomeBloc>(),
             child: const HomeScreen(),
           ),
+        );
+      case Onboarding.routeName:
+        return MaterialPageRoute(
+          builder: (_) => const Onboarding(),
         );
       default:
         return MaterialPageRoute(

@@ -1,5 +1,8 @@
-import 'package:boilerplate/presentation/home.dart/home_screen.dart';
+import 'package:boilerplate/data/constant/app_assets.dart';
+import 'package:boilerplate/data/constant/app_color.dart';
+import 'package:boilerplate/presentation/onboarding/onboarding.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 
 class SplashScreen extends StatefulWidget {
   static const routeName = '/splash-screen';
@@ -13,10 +16,10 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 5), () {
       if (context.mounted) {
         Navigator.pushNamedAndRemoveUntil(
-            context, HomeScreen.routeName, (route) => false);
+            context, Onboarding.routeName, (route) => false);
       } else {
         return;
       }
@@ -25,15 +28,19 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
+        backgroundColor: AppColor.backgroundColor,
         body: Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CircularProgressIndicator(),
-          Text('Loading...'),
-        ],
-      ),
-    ));
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              LottieBuilder.asset(
+                AppAssets.logo,
+                height: 250,
+                repeat: false,
+              ),
+            ],
+          ),
+        ));
   }
 }
