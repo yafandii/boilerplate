@@ -1,7 +1,7 @@
 import 'package:boilerplate/data/constant/app_assets.dart';
 import 'package:boilerplate/data/constant/app_color.dart';
 import 'package:boilerplate/data/constant/app_font.dart';
-import 'package:boilerplate/presentation/auth/login/login_screen.dart';
+import 'package:boilerplate/presentation/auth/landing/landing_screen.dart';
 import 'package:boilerplate/presentation/global_widget/button/base_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -57,7 +57,7 @@ class _OnboardingState extends State<Onboarding> {
                 title: "Get Started",
                 color: AppColor.primaryColor,
                 onTap: () =>
-                    Navigator.pushNamed(context, LoginScreen.routeName),
+                    Navigator.pushNamed(context, LandingScreen.routeName),
               ),
             ),
             const SizedBox(height: 32),

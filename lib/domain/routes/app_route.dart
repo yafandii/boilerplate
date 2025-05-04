@@ -1,5 +1,5 @@
 import 'package:boilerplate/injection.dart';
-import 'package:boilerplate/presentation/auth/login/login_screen.dart';
+import 'package:boilerplate/presentation/auth/landing/landing_screen.dart';
 import 'package:boilerplate/presentation/home.dart/bloc/home_bloc.dart';
 import 'package:boilerplate/presentation/home.dart/home_screen.dart';
 import 'package:boilerplate/presentation/onboarding/onboarding_screen.dart';
@@ -25,9 +25,9 @@ class AppRoute {
         return MaterialPageRoute(
           builder: (_) => const Onboarding(),
         );
-      case LoginScreen.routeName:
+      case LandingScreen.routeName:
         return MaterialPageRoute(
-          builder: (_) => const LoginScreen(),
+          builder: (_) => const LandingScreen(),
         );
       default:
         return MaterialPageRoute(
