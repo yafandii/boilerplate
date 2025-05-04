@@ -19,12 +19,14 @@ class BaseButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
+        elevation: 5,
+        shadowColor: AppColor.primaryColor,
       ),
       onPressed: onTap ?? () {},
       child: Text(
         title ?? "Submit",
         style: textStyle ??
-            AppFont.text14Normal.copyWith(color: AppColor.backgroundColor),
+            AppFont.text16Normal.copyWith(color: AppColor.backgroundColor),
       ),
     );
   }

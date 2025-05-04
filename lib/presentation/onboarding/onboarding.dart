@@ -3,6 +3,7 @@ import 'package:boilerplate/data/constant/app_color.dart';
 import 'package:boilerplate/data/constant/app_font.dart';
 import 'package:boilerplate/presentation/global_widget/button/base_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 class Onboarding extends StatefulWidget {
   static const routeName = '/onboarding';
@@ -28,13 +29,24 @@ class _OnboardingState extends State<Onboarding> {
                   Image.asset(
                     AppAssets.onboardingImage,
                     height: MediaQuery.of(context).size.height * 0.4,
-                  ),
+                  )
+                      .animate()
+                      .fade(duration: 500.ms)
+                      .moveY(begin: 50, duration: 300.ms),
                   const SizedBox(height: 24),
                   Text(
                     "We provide high quality products just for you",
                     style: AppFont.text30Bold,
                     textAlign: TextAlign.center,
-                  ),
+                  )
+                      .animate()
+                      .fadeIn() // uses `Animate.defaultDuration`
+                      .scale() // inherits duration from fadeIn
+                      .move(
+                          delay: 300.ms,
+                          duration:
+                              600.ms) // runs after the above w/new duration
+                      .blurXY(begin: 3, end: 0, duration: 600.ms),
                 ],
               ),
             ),
