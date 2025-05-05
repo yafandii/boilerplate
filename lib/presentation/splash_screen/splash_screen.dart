@@ -22,7 +22,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     splashscreenBloc = getIt<SplashscreenBloc>();
-    Future.delayed(const Duration(seconds: 5), () {
+    Future.delayed(const Duration(seconds: 2), () {
       splashscreenBloc
           .add(SplashScreenShowLogoAnimationEvent(isShowLogoAnimation: true));
     });

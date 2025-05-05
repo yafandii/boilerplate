@@ -16,8 +16,8 @@ Future<FlavorConfig> _setupFlavor() async {
 }
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   _setupFlavor();
-
   configureInjection('dev');
 
   runApp(const MyApp());
