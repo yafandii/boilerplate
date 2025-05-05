@@ -3,8 +3,9 @@ import 'dart:io';
 import 'package:boilerplate/data/constant/app_assets.dart';
 import 'package:boilerplate/data/constant/app_color.dart';
 import 'package:boilerplate/data/constant/app_font.dart';
-import 'package:boilerplate/presentation/auth/landing/widget/social_media_button.dart';
-import 'package:boilerplate/presentation/global_widget/button/base_button.dart';
+import 'package:boilerplate/presentation/auth/sign_up/sign_up_screen.dart';
+import 'package:boilerplate/presentation/landing/widget/social_media_button.dart';
+import 'package:boilerplate/presentation/widgets/button/base_button.dart';
 import 'package:flutter/material.dart';
 
 class LandingScreen extends StatefulWidget {
@@ -27,29 +28,12 @@ class _LandingScreenState extends State<LandingScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.max,
           children: [
-            Image.asset(
-              AppAssets.loginImage,
-              height: 200,
-            ),
-            const SizedBox(height: 24),
-            Text(
-              "Let's you in",
-              style: AppFont.text30Bold,
-            ),
+            sectionHeader(),
             const SizedBox(height: 32),
             sectionLoginSocialMedia(),
             const SizedBox(height: 32),
             sectionDivider(),
             const SizedBox(height: 32),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              width: double.infinity,
-              child: BaseButton(
-                title: "Sign in with password",
-                onTap: () {},
-              ),
-            ),
-            const SizedBox(height: 16),
             sectionSignupButton(),
           ],
         ),
@@ -57,31 +41,61 @@ class _LandingScreenState extends State<LandingScreen> {
     );
   }
 
-  Container sectionSignupButton() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      width: double.infinity,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            "Don't have an account? ",
-            style: AppFont.text14Normal.copyWith(
-              color: AppColor.primaryColor.withValues(alpha: .5),
-            ),
-          ),
-          const SizedBox(width: 4),
-          InkWell(
+  Column sectionHeader() {
+    return Column(
+      children: [
+        Image.asset(
+          AppAssets.loginImage,
+          height: 200,
+        ),
+        const SizedBox(height: 24),
+        Text(
+          "Let's you in",
+          style: AppFont.text30Bold,
+        ),
+      ],
+    );
+  }
+
+  Widget sectionSignupButton() {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          width: double.infinity,
+          child: BaseButton(
+            title: "Sign in with password",
             onTap: () {},
-            child: Text(
-              "Sign up",
-              style: AppFont.text14Bold.copyWith(
-                color: AppColor.primaryColor,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          width: double.infinity,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                "Don't have an account? ",
+                style: AppFont.text14Normal.copyWith(
+                  color: AppColor.primaryColor.withValues(alpha: .5),
+                ),
               ),
-            ),
-          )
-        ],
-      ),
+              const SizedBox(width: 4),
+              InkWell(
+                onTap: () =>
+                    Navigator.pushNamed(context, SignUpScreen.routeName),
+                child: Text(
+                  "Sign up",
+                  style: AppFont.text14Bold.copyWith(
+                    color: AppColor.primaryColor,
+                  ),
+                ),
+              )
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -96,13 +110,13 @@ class _LandingScreenState extends State<LandingScreen> {
           Expanded(
             child: Divider(
               thickness: 1,
-              color: AppColor.primaryColor.withValues(alpha: .1),
+              color: AppColor.primaryColor.withValues(alpha: .2),
             ),
           ),
           const SizedBox(width: 10),
           Text(
             "or",
-            style: AppFont.text18SemiBold.copyWith(
+            style: AppFont.text14SemiBold.copyWith(
               color: AppColor.primaryColor.withValues(alpha: .7),
             ),
           ),
@@ -110,7 +124,7 @@ class _LandingScreenState extends State<LandingScreen> {
           Expanded(
             child: Divider(
               thickness: 1,
-              color: AppColor.primaryColor.withValues(alpha: .1),
+              color: AppColor.primaryColor.withValues(alpha: .2),
             ),
           ),
         ],

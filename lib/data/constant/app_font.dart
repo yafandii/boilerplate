@@ -172,4 +172,14 @@ class AppFont {
       const TextStyle(fontSize: 30, fontWeight: FontWeight.w600);
   static TextStyle text30Bold =
       const TextStyle(fontSize: 30, fontWeight: FontWeight.bold);
+
+  static TextStyle text42Light =
+      const TextStyle(fontSize: 42, fontWeight: FontWeight.w400);
+  static TextStyle text42Normal = const TextStyle(fontSize: 42);
+  static TextStyle text42Medium =
+      const TextStyle(fontSize: 42, fontWeight: FontWeight.w500);
+  static TextStyle text42SemiBold =
+      const TextStyle(fontSize: 42, fontWeight: FontWeight.w600);
+  static TextStyle text42Bold =
+      const TextStyle(fontSize: 42, fontWeight: FontWeight.bold);
 }

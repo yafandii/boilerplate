@@ -4,4 +4,6 @@ class AppColor {
   static const primaryColor = Color.fromRGBO(33, 33, 33, 1);
   static const secondaryColor = Color.fromRGBO(97, 97, 97, 1);
   static const backgroundColor = Color.fromRGBO(255, 255, 255, 1);
+  static const grayColor = Color.fromRGBO(200, 200, 200, 1);
+  static const red = Color.fromRGBO(229, 57, 53, 1);
 }
