@@ -53,7 +53,12 @@ class _LandingScreenState extends State<LandingScreen> {
         Text(
           "Let's you in",
           style: AppFont.text30Bold,
-        ).animate().fadeIn().scale().move(delay: 200.ms, duration: 300.ms),
+        )
+            .animate()
+            .fadeIn()
+            .scale()
+            .move(delay: 200.ms, duration: 300.ms)
+            .blurXY(begin: 5, end: 0),
       ],
     );
   }

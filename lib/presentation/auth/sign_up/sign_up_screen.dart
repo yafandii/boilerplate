@@ -12,6 +12,7 @@ import 'package:boilerplate/presentation/widgets/field/base_text_input.dart';
 import 'package:boilerplate/presentation/widgets/field/password_text_input.dart';
 import 'package:boilerplate/presentation/landing/landing_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -99,7 +100,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Text("Create your Account", style: AppFont.text42Bold),
-        ),
+        )
+            .animate()
+            .fadeIn()
+            .scale()
+            .move(delay: 200.ms, duration: 300.ms)
+            .blurXY(begin: 5, end: 0),
       ],
     );
   }
@@ -117,13 +123,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
               prefixIcon: Icons.email,
               showIconPrefix: true,
             ),
-          ),
+          ).animate().fadeIn().scale().moveY(begin: 50, duration: 200.ms),
           const SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: PasswordTextInput(
                 controller: passwordController, onChange: (val) {}),
-          ),
+          ).animate().fadeIn().scale().moveY(begin: 50, duration: 300.ms),
           const SizedBox(height: 16),
           CheckBoxText(
             title: "Remember me",
@@ -131,7 +137,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             onChange: (val) {
               signUpBloc.add(SignUpCheckBoxChangedEvent(isChecked: val));
             },
-          ),
+          ).animate().blurXY(begin: 5, end: 0),
           const SizedBox(height: 32),
           Container(
             width: double.infinity,
@@ -140,13 +146,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
               title: "Sign Up",
               onTap: () {},
             ),
-          ),
+          ).animate().fadeIn().scale(begin: const Offset(0, 1)),
         ]);
       },
     );
   }
 
-  Padding sectionDivider() {
+  Widget sectionDivider() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
       child: Row(
@@ -176,10 +182,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
           ),
         ],
       ),
-    );
+    ).animate().scale(begin: const Offset(0, 1));
   }
 
-  Container sectionSignInButton() {
+  Widget sectionSignInButton() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
       width: double.infinity,
@@ -204,6 +210,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
           )
         ],
       ),
-    );
+    )
+        .animate()
+        .fadeIn()
+        .scale()
+        .moveY(begin: 50, duration: 300.ms)
+        .blurXY(begin: 5, end: 0);
   }
 }

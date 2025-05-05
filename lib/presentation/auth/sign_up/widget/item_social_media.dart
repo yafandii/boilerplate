@@ -1,5 +1,6 @@
 import 'package:boilerplate/data/constant/app_color.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 class ItemButtonSocialMedia extends StatelessWidget {
   final VoidCallback onTap;
@@ -41,6 +42,6 @@ class ItemButtonSocialMedia extends StatelessWidget {
           height: 42,
         ),
       ),
-    );
+    ).animate().fadeIn().scale(begin: const Offset(0, 1));
   }
 }
