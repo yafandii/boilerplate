@@ -5,6 +5,7 @@ import 'package:boilerplate/presentation/landing/landing_screen.dart';
 import 'package:boilerplate/presentation/home.dart/bloc/home_bloc.dart';
 import 'package:boilerplate/presentation/home.dart/home_screen.dart';
 import 'package:boilerplate/presentation/onboarding/onboarding_screen.dart';
+import 'package:boilerplate/presentation/splash_screen/bloc/splashscreen_bloc.dart';
 import 'package:boilerplate/presentation/splash_screen/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +15,10 @@ class AppRoute {
     switch (settings.name) {
       case SplashScreen.routeName:
         return MaterialPageRoute(
-          builder: (_) => const SplashScreen(),
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<SplashscreenBloc>(),
+            child: const SplashScreen(),
+          ),
         );
       case HomeScreen.routeName:
         return MaterialPageRoute(

@@ -56,19 +56,20 @@ android {
         }
     }
 
-    flavorDimensions 'flavor-type'
-
+    flavorDimensions 'default' 
+    
     productFlavors {
         dev {
-            dimension 'flavor-type'
-            applicationIdSuffix '.dev'
-            versionNameSuffix '-DEV'
+            dimension 'default'
+            applicationId 'com.boilerplate.dev'
             manifestPlaceholders = [
                     appName: 'Boilerplate Dev',
             ]
         }
         prod {
-            dimension 'flavor-type'
+            dimension 'default'
+             
+            applicationId 'com.boilerplate'
             manifestPlaceholders = [
                     appName: 'Boilerplate',
             ]

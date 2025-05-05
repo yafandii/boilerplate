@@ -21,6 +21,8 @@ import 'package:boilerplate/presentation/auth/sign_up/bloc/sign_up_bloc.dart'
     as _i447;
 import 'package:boilerplate/presentation/home.dart/bloc/home_bloc.dart'
     as _i604;
+import 'package:boilerplate/presentation/splash_screen/bloc/splashscreen_bloc.dart'
+    as _i288;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
@@ -38,6 +40,7 @@ extension GetItInjectableX on _i174.GetIt {
     );
     final registerModule = _$RegisterModule();
     gh.factory<_i447.SignUpBloc>(() => _i447.SignUpBloc());
+    gh.factory<_i288.SplashscreenBloc>(() => _i288.SplashscreenBloc());
     await gh.lazySingletonAsync<_i361.Dio>(
       () => registerModule.dio(),
       preResolve: true,
