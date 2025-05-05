@@ -49,11 +49,12 @@ class _PasswordTextInputState extends State<PasswordTextInput> {
       maxLines: 1,
       minLines: 1,
       showIconSuffix: true,
+      focusNode: _focus,
       suffixWidget: IconButton(
         onPressed: _passwordToggle,
         icon: Icon(
           _isVisible ? Icons.visibility : Icons.visibility_off,
-          color: _isFocus
+          color: _isFocus || widget.controller.text.isNotEmpty
               ? AppColor.primaryColor
               : AppColor.primaryColor.withValues(alpha: .5),
         ),

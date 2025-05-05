@@ -7,6 +7,7 @@ import 'package:boilerplate/presentation/auth/sign_up/sign_up_screen.dart';
 import 'package:boilerplate/presentation/landing/widget/social_media_button.dart';
 import 'package:boilerplate/presentation/widgets/button/base_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 class LandingScreen extends StatefulWidget {
   static const routeName = '/login';
@@ -47,12 +48,12 @@ class _LandingScreenState extends State<LandingScreen> {
         Image.asset(
           AppAssets.loginImage,
           height: 200,
-        ),
+        ).animate().fade(duration: 500.ms).moveY(begin: 50, duration: 300.ms),
         const SizedBox(height: 24),
         Text(
           "Let's you in",
           style: AppFont.text30Bold,
-        ),
+        ).animate().fadeIn().scale().move(delay: 200.ms, duration: 300.ms),
       ],
     );
   }
@@ -67,7 +68,7 @@ class _LandingScreenState extends State<LandingScreen> {
             title: "Sign in with password",
             onTap: () {},
           ),
-        ),
+        ).animate().fadeIn().scale(begin: const Offset(0, 1)),
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -94,12 +95,12 @@ class _LandingScreenState extends State<LandingScreen> {
               )
             ],
           ),
-        ),
+        ).animate().fadeIn().scale().moveY(begin: 50, duration: 300.ms),
       ],
     );
   }
 
-  Padding sectionDivider() {
+  Widget sectionDivider() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
       child: Row(
@@ -129,10 +130,10 @@ class _LandingScreenState extends State<LandingScreen> {
           ),
         ],
       ),
-    );
+    ).animate().fadeIn(duration: const Duration(milliseconds: 500));
   }
 
-  Column sectionLoginSocialMedia() {
+  Widget sectionLoginSocialMedia() {
     return Column(
       children: [
         SocialMediaButton(
@@ -158,6 +159,6 @@ class _LandingScreenState extends State<LandingScreen> {
                 onTap: () {},
               ),
       ],
-    );
+    ).animate().fadeIn().scale(begin: const Offset(0, 1));
   }
 }

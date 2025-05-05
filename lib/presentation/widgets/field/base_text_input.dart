@@ -29,6 +29,7 @@ class BaseTextInput extends StatefulWidget {
   final IconData? prefixIcon;
   final Widget? suffixWidget;
   final Widget? prefixWidget;
+  final FocusNode? focusNode;
 
   const BaseTextInput({
     super.key,
@@ -57,6 +58,7 @@ class BaseTextInput extends StatefulWidget {
     this.prefixIcon,
     this.suffixWidget,
     this.prefixWidget,
+    this.focusNode,
   });
 
   @override
@@ -64,11 +66,14 @@ class BaseTextInput extends StatefulWidget {
 }
 
 class _BaseTextInputState extends State<BaseTextInput> {
-  final FocusNode _focus = FocusNode();
+  FocusNode _focus = FocusNode();
   bool isFocus = false;
 
   @override
   void initState() {
+    if (widget.focusNode != null) {
+      _focus = widget.focusNode!;
+    }
     _focus.addListener(_onFocusChange);
     super.initState();
   }
@@ -126,7 +131,7 @@ class _BaseTextInputState extends State<BaseTextInput> {
             ? widget.prefixWidget ??
                 Icon(
                   widget.prefixIcon ?? Icons.search,
-                  color: isFocus
+                  color: isFocus || widget.textFieldController.text.isNotEmpty
                       ? AppColor.primaryColor
                       : AppColor.primaryColor.withValues(alpha: .5),
                 )
@@ -134,19 +139,18 @@ class _BaseTextInputState extends State<BaseTextInput> {
         suffixIcon: widget.showIconSuffix
             ? widget.suffixWidget ??
                 Icon(widget.suffixIcon ?? Icons.search,
-                    color: isFocus
+                    color: isFocus || widget.textFieldController.text.isNotEmpty
                         ? AppColor.primaryColor
                         : AppColor.primaryColor.withValues(alpha: .5))
             : null,
       ),
-      style: AppFont.text14Normal
-          .copyWith(color: AppColor.primaryColor.withValues(alpha: .5)),
+      style: AppFont.text14Normal.copyWith(color: AppColor.primaryColor),
       controller: widget.textFieldController,
       onTap: widget.onTap,
       cursorColor: AppColor.primaryColor,
       inputFormatters: [LengthLimitingTextInputFormatter(widget.limit ?? 999)],
       readOnly: widget.readOnly,
-      focusNode: _focus,
+      focusNode: widget.focusNode ?? _focus,
     );
   }
 }
