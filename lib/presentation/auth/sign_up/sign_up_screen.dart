@@ -137,7 +137,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             onChange: (val) {
               signUpBloc.add(SignUpCheckBoxChangedEvent(isChecked: val));
             },
-          ).animate().blurXY(begin: 5, end: 0),
+          ).animate().fadeIn().blurXY(begin: 5, end: 0),
           const SizedBox(height: 32),
           Container(
             width: double.infinity,
