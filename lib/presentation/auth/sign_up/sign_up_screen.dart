@@ -6,6 +6,7 @@ import 'package:boilerplate/data/constant/app_font.dart';
 import 'package:boilerplate/injection.dart';
 import 'package:boilerplate/presentation/auth/sign_up/bloc/sign_up_bloc.dart';
 import 'package:boilerplate/presentation/auth/sign_up/widget/item_social_media.dart';
+import 'package:boilerplate/presentation/widgets/button/back_button.dart';
 import 'package:boilerplate/presentation/widgets/button/base_button.dart';
 import 'package:boilerplate/presentation/widgets/check_box/check_box_with_text.dart';
 import 'package:boilerplate/presentation/widgets/field/base_text_input.dart';
@@ -85,17 +86,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 82),
-        Padding(
-          padding: const EdgeInsets.only(left: 0),
-          child: IconButton(
-            onPressed: () => Navigator.pop(context),
-            icon: Icon(
-              Platform.isAndroid ? Icons.arrow_back : Icons.arrow_back_ios,
-              color: AppColor.primaryColor,
-              size: 24,
-            ),
-          ),
-        ),
+        const ButtonBack(),
         const SizedBox(height: 32),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),

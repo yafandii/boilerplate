@@ -6,4 +6,5 @@ class AppColor {
   static const backgroundColor = Color.fromRGBO(255, 255, 255, 1);
   static const grayColor = Color.fromRGBO(200, 200, 200, 1);
   static const red = Color.fromRGBO(229, 57, 53, 1);
+  static const yellow = Color(0xFFFBC02D);
 }
