@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:boilerplate/data/constant/app_assets.dart';
 import 'package:boilerplate/data/constant/app_color.dart';
 import 'package:boilerplate/data/constant/app_font.dart';
+import 'package:boilerplate/presentation/auth/sign_in/sign_in_screen.dart';
 import 'package:boilerplate/presentation/auth/sign_up/sign_up_screen.dart';
 import 'package:boilerplate/presentation/landing/widget/social_media_button.dart';
 import 'package:boilerplate/presentation/widgets/button/base_button.dart';
@@ -71,7 +72,7 @@ class _LandingScreenState extends State<LandingScreen> {
           width: double.infinity,
           child: BaseButton(
             title: "Sign in with password",
-            onTap: () {},
+            onTap: () => Navigator.pushNamed(context, SignInScreen.routeName),
           ),
         ).animate().fadeIn().scale(begin: const Offset(0, 1)),
         const SizedBox(height: 16),

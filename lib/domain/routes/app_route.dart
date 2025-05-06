@@ -1,4 +1,6 @@
 import 'package:boilerplate/injection.dart';
+import 'package:boilerplate/presentation/auth/sign_in/bloc/sign_in_bloc.dart';
+import 'package:boilerplate/presentation/auth/sign_in/sign_in_screen.dart';
 import 'package:boilerplate/presentation/auth/sign_up/bloc/sign_up_bloc.dart';
 import 'package:boilerplate/presentation/auth/sign_up/sign_up_screen.dart';
 import 'package:boilerplate/presentation/landing/landing_screen.dart';
@@ -40,6 +42,14 @@ class AppRoute {
           builder: (_) => BlocProvider(
               create: (_) => getIt<SignUpBloc>(), child: const SignUpScreen()),
         );
+      case SignInScreen.routeName:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<SignInBloc>(),
+            child: const SignInScreen(),
+          ),
+        );
+
       default:
         return MaterialPageRoute(
           builder: (_) => Container(),

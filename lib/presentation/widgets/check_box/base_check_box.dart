@@ -27,14 +27,14 @@ class _BaseCheckBoxState extends State<BaseCheckBox> {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: const BorderRadius.all(Radius.circular(4)),
+      borderRadius: const BorderRadius.all(Radius.circular(6)),
       child: SizedBox(
         width: widget.size,
         height: widget.size,
         child: Container(
           decoration: BoxDecoration(
             border: Border.all(width: 2, color: widget.borderColor),
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(6),
           ),
           padding: const EdgeInsets.all(4),
           child: Theme(

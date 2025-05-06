@@ -4,6 +4,7 @@ import 'package:boilerplate/data/constant/app_assets.dart';
 import 'package:boilerplate/data/constant/app_color.dart';
 import 'package:boilerplate/data/constant/app_font.dart';
 import 'package:boilerplate/injection.dart';
+import 'package:boilerplate/presentation/auth/sign_in/sign_in_screen.dart';
 import 'package:boilerplate/presentation/auth/sign_up/bloc/sign_up_bloc.dart';
 import 'package:boilerplate/presentation/auth/sign_up/widget/item_social_media.dart';
 import 'package:boilerplate/presentation/widgets/button/back_button.dart';
@@ -11,7 +12,6 @@ import 'package:boilerplate/presentation/widgets/button/base_button.dart';
 import 'package:boilerplate/presentation/widgets/check_box/check_box_with_text.dart';
 import 'package:boilerplate/presentation/widgets/field/base_text_input.dart';
 import 'package:boilerplate/presentation/widgets/field/password_text_input.dart';
-import 'package:boilerplate/presentation/landing/landing_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -134,7 +134,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: BaseButton(
-              title: "Sign Up",
+              title: "Sign up",
               onTap: () {},
             ),
           ).animate().fadeIn().scale(begin: const Offset(0, 1)),
@@ -191,7 +191,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           ),
           const SizedBox(width: 4),
           InkWell(
-            onTap: () => Navigator.pushNamed(context, LandingScreen.routeName),
+            onTap: () => Navigator.pushNamed(context, SignInScreen.routeName),
             child: Text(
               "Sign in",
               style: AppFont.text14Bold.copyWith(

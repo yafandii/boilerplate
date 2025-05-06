@@ -50,7 +50,7 @@ class _CheckBoxTextState extends State<CheckBoxText> {
                 ? widget.customDescription!
                 : Text(
                     widget.title ?? '',
-                    style: AppFont.text14Normal,
+                    style: AppFont.text13SemiBold,
                   ),
           ),
         ],
