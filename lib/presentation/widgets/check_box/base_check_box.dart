@@ -40,8 +40,8 @@ class _BaseCheckBoxState extends State<BaseCheckBox> {
           child: Theme(
             data: ThemeData(unselectedWidgetColor: Colors.transparent),
             child: SizedBox(
-              width: 20,
-              height: 20,
+              width: 16,
+              height: 16,
               child: Checkbox(
                 value: widget.value,
                 onChanged: widget.onChanged,

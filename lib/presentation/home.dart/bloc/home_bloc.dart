@@ -17,6 +17,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc(this.productUsecases) : super(const HomeState()) {
     on<HomeInitialEvent>(_onInit);
     on<GetProductsEvent>(_getProducts);
+    on<CarouselIndexChangeEvent>(_onCarouselIndexChange);
   }
 
   FutureOr<void> _onInit(HomeInitialEvent event, Emitter<HomeState> emit) {
@@ -33,5 +34,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         (r) => emit(state.copyWith(
             productStatus: FormzSubmissionStatus.success,
             products: r.products)));
+  }
+
+  FutureOr<void> _onCarouselIndexChange(
+      CarouselIndexChangeEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(curentIndexCarousel: event.index));
   }
 }

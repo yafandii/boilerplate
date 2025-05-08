@@ -26,7 +26,7 @@ class BaseButton extends StatelessWidget {
       child: Text(
         title ?? "Submit",
         style: textStyle ??
-            AppFont.text16Normal.copyWith(color: AppColor.backgroundColor),
+            AppFont.text14Normal.copyWith(color: AppColor.backgroundColor),
       ),
     );
   }

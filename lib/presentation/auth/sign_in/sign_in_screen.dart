@@ -7,6 +7,7 @@ import 'package:boilerplate/injection.dart';
 import 'package:boilerplate/presentation/auth/sign_up/bloc/sign_up_bloc.dart';
 import 'package:boilerplate/presentation/auth/sign_up/sign_up_screen.dart';
 import 'package:boilerplate/presentation/auth/sign_up/widget/item_social_media.dart';
+import 'package:boilerplate/presentation/home.dart/home_screen.dart';
 import 'package:boilerplate/presentation/widgets/button/back_button.dart';
 import 'package:boilerplate/presentation/widgets/button/base_button.dart';
 import 'package:boilerplate/presentation/widgets/check_box/check_box_with_text.dart';
@@ -38,21 +39,27 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: AppColor.backgroundColor,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          sectionHeader(),
-          const SizedBox(height: 32),
-          sectionFormSignIn(),
-          const SizedBox(height: 32),
-          sectionDivider(),
-          const SizedBox(height: 32),
-          sectionSocialMedia(),
-          const Spacer(),
-          sectionSignInButton(),
-        ],
+      body: SingleChildScrollView(
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              sectionHeader(),
+              const SizedBox(height: 32),
+              sectionFormSignIn(),
+              const SizedBox(height: 32),
+              sectionDivider(),
+              const SizedBox(height: 32),
+              sectionSocialMedia(),
+              const Spacer(),
+              sectionSignInButton(),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -135,7 +142,7 @@ class _SignInScreenState extends State<SignInScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: BaseButton(
               title: "Sign in",
-              onTap: () {},
+              onTap: () => Navigator.pushNamed(context, HomeScreen.routeName),
             ),
           ).animate().fadeIn().scale(begin: const Offset(0, 1)),
           const SizedBox(height: 32),

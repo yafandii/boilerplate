@@ -37,12 +37,12 @@ class SocialMediaButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image(image: AssetImage(icon), height: 36),
+            Image(image: AssetImage(icon), height: 28),
             const SizedBox(width: 8),
             Text(
               title,
               style: textStyle ??
-                  AppFont.text16SemiBold.copyWith(color: AppColor.primaryColor),
+                  AppFont.text14SemiBold.copyWith(color: AppColor.primaryColor),
             ),
           ],
         ),

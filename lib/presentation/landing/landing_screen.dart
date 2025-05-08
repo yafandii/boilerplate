@@ -84,7 +84,7 @@ class _LandingScreenState extends State<LandingScreen> {
             children: [
               Text(
                 "Don't have an account? ",
-                style: AppFont.text14Normal.copyWith(
+                style: AppFont.text12Normal.copyWith(
                   color: AppColor.primaryColor.withValues(alpha: .5),
                 ),
               ),
@@ -94,7 +94,7 @@ class _LandingScreenState extends State<LandingScreen> {
                     Navigator.pushNamed(context, SignUpScreen.routeName),
                 child: Text(
                   "Sign up",
-                  style: AppFont.text14Bold.copyWith(
+                  style: AppFont.text12Bold.copyWith(
                     color: AppColor.primaryColor,
                   ),
                 ),

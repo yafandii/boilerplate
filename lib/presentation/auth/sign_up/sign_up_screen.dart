@@ -38,21 +38,27 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: AppColor.backgroundColor,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          sectionHeader(),
-          const SizedBox(height: 32),
-          sectionFormSignup(),
-          const SizedBox(height: 32),
-          sectionDivider(),
-          const SizedBox(height: 32),
-          sectionSocialMedia(),
-          const Spacer(),
-          sectionSignInButton(),
-        ],
+      body: SingleChildScrollView(
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              sectionHeader(),
+              const SizedBox(height: 32),
+              sectionFormSignup(),
+              const SizedBox(height: 32),
+              sectionDivider(),
+              const SizedBox(height: 32),
+              sectionSocialMedia(),
+              const Spacer(),
+              sectionSignInButton(),
+            ],
+          ),
+        ),
       ),
     );
   }

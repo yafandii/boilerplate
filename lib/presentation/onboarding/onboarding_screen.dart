@@ -34,10 +34,10 @@ class _OnboardingState extends State<Onboarding> {
                       .animate()
                       .fade(duration: 500.ms)
                       .moveY(begin: 50, duration: 300.ms),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 32),
                   Text(
                     "We provide high quality products just for you",
-                    style: AppFont.text30Bold,
+                    style: AppFont.text24Bold,
                     textAlign: TextAlign.center,
                   )
                       .animate()

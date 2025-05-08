@@ -50,7 +50,7 @@ class _CheckBoxTextState extends State<CheckBoxText> {
                 ? widget.customDescription!
                 : Text(
                     widget.title ?? '',
-                    style: AppFont.text13SemiBold,
+                    style: AppFont.text12SemiBold,
                   ),
           ),
         ],
@@ -64,6 +64,7 @@ class _CheckBoxTextState extends State<CheckBoxText> {
             activeColor: widget.activeColor,
             checkColor: widget.checkColor,
             value: widget.val,
+            size: 16,
             onChanged: (value) => _changeCheck(value ?? false),
           )
         : Container();

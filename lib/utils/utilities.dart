@@ -29,4 +29,18 @@ class AppUtils {
       debugPrint(message, wrapWidth: 1024);
     }
   }
+
+  static String greeting() {
+    var hour = DateTime.now().hour;
+    //bahasa indonesia
+    if (hour < 12) {
+      return 'Selamat Pagi';
+    } else if (hour < 15) {
+      return 'Selamat Siang';
+    } else if (hour < 18) {
+      return 'Selamat Sore';
+    } else {
+      return 'Selamat Malam';
+    }
+  }
 }

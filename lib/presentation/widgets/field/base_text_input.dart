@@ -100,13 +100,13 @@ class _BaseTextInputState extends State<BaseTextInput> {
         hintText: widget.label,
         fillColor:
             widget.backgroundColor ?? AppColor.grayColor.withValues(alpha: .2),
-        hintStyle: AppFont.text14Normal
+        hintStyle: AppFont.text13Normal
             .copyWith(color: AppColor.primaryColor.withValues(alpha: .5)),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius ?? 10),
           borderSide: const BorderSide(color: Colors.transparent),
         ),
-        errorStyle: AppFont.text14Normal.copyWith(color: Colors.red),
+        errorStyle: AppFont.text13Normal.copyWith(color: Colors.red),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius ?? 10),
           borderSide: const BorderSide(color: Colors.transparent),
@@ -144,7 +144,7 @@ class _BaseTextInputState extends State<BaseTextInput> {
                         : AppColor.primaryColor.withValues(alpha: .5))
             : null,
       ),
-      style: AppFont.text14Normal.copyWith(color: AppColor.primaryColor),
+      style: AppFont.text13Normal.copyWith(color: AppColor.primaryColor),
       controller: widget.textFieldController,
       onTap: widget.onTap,
       cursorColor: AppColor.primaryColor,

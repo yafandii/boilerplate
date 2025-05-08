@@ -8,3 +8,8 @@ class HomeEvent extends Equatable {
 class HomeInitialEvent extends HomeEvent {}
 
 class GetProductsEvent extends HomeEvent {}
+
+class CarouselIndexChangeEvent extends HomeEvent {
+  final int index;
+  CarouselIndexChangeEvent(this.index);
+}
