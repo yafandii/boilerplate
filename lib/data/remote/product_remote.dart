@@ -1,3 +1,4 @@
+import 'package:boilerplate/data/models/categories_model.dart';
 import 'package:boilerplate/data/models/product_model.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/error_logger.dart';
@@ -16,4 +17,7 @@ abstract class ProductRemote {
 
   @GET('/products')
   Future<ProductsModels> getProducts();
+
+  @GET('/products/categories')
+  Future<List<CategoryModel>> getCategories();
 }

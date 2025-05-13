@@ -41,9 +41,9 @@ extension GetItInjectableX on _i174.GetIt {
       environmentFilter,
     );
     final registerModule = _$RegisterModule();
+    gh.factory<_i827.SignInBloc>(() => _i827.SignInBloc());
     gh.factory<_i447.SignUpBloc>(() => _i447.SignUpBloc());
     gh.factory<_i288.SplashscreenBloc>(() => _i288.SplashscreenBloc());
-    gh.factory<_i827.SignInBloc>(() => _i827.SignInBloc());
     await gh.lazySingletonAsync<_i361.Dio>(
       () => registerModule.dio(),
       preResolve: true,

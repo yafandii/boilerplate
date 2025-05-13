@@ -1,3 +1,5 @@
+import 'package:boilerplate/data/constant/app_assets.dart';
+
 class AppString {
   static String baseUrl = '';
   static const String appDev = 'dev';
@@ -20,4 +22,39 @@ class AppString {
   static const String strDefaultError = "default_error";
   static const String strCacheError = "cache_error";
   static const String strNoInternetError = "no_internet_error";
+
+  static const List<Map<String, dynamic>> gridMenuItem = [
+    {
+      "icon": AppAssets.fashion,
+      "title": "Fashion",
+    },
+    {
+      "icon": AppAssets.electronics,
+      "title": "Electronics",
+    },
+    {
+      "icon": AppAssets.automotive,
+      "title": "Automotive",
+    },
+    {
+      "icon": AppAssets.homeAndLiving,
+      "title": "Home & Living",
+    },
+    {
+      "icon": AppAssets.groceries,
+      "title": "Groceries",
+    },
+    {
+      "icon": AppAssets.beautyAndCare,
+      "title": "Beauty & Care",
+    },
+    {
+      "icon": AppAssets.sports,
+      "title": "Sports",
+    },
+    {
+      "icon": AppAssets.others,
+      "title": "Others",
+    },
+  ];
 }

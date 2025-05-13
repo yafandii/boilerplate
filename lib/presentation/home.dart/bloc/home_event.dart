@@ -13,3 +13,10 @@ class CarouselIndexChangeEvent extends HomeEvent {
   final int index;
   CarouselIndexChangeEvent(this.index);
 }
+
+class LoadImageBannerEvent extends HomeEvent {}
+
+class SelectedCategoriesCHangeEvent extends HomeEvent {
+  final int index;
+  SelectedCategoriesCHangeEvent(this.index);
+}

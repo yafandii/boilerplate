@@ -1,6 +1,8 @@
 import 'package:boilerplate/data/constant/app_assets.dart';
 import 'package:boilerplate/data/constant/app_color.dart';
 import 'package:boilerplate/data/constant/app_font.dart';
+import 'package:boilerplate/data/constant/app_string.dart';
+import 'package:boilerplate/data/models/grid_menu_model.dart';
 import 'package:boilerplate/injection.dart';
 import 'package:boilerplate/presentation/home.dart/bloc/home_bloc.dart';
 import 'package:boilerplate/presentation/home.dart/widget/item_grid_menu.dart';
@@ -13,6 +15,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:formz/formz.dart';
 import 'package:lottie/lottie.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -26,12 +29,17 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late HomeBloc _homeBloc;
   final TextEditingController _searchController = TextEditingController();
+  late List<GridMenuModel> menu;
+  late ScrollController scrollController;
 
   @override
   void initState() {
     super.initState();
     _homeBloc = getIt<HomeBloc>();
-    // _homeBloc.add(GetProductsEvent());
+    _homeBloc.add(HomeInitialEvent());
+    menu =
+        AppString.gridMenuItem.map((e) => GridMenuModel.fromJson(e)).toList();
+    scrollController = ScrollController();
   }
 
   @override
@@ -40,7 +48,15 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: AppColor.backgroundColor,
       body: BlocConsumer<HomeBloc, HomeState>(
         bloc: _homeBloc,
-        listener: (context, state) {},
+        listenWhen: (previous, current) =>
+            previous.productStatus != current.productStatus ||
+            previous.categories != current.categories ||
+            previous.productStatus != current.productStatus,
+        listener: (context, state) {
+          if (state.productStatus == FormzSubmissionStatus.failure) {
+            //show warning error
+          }
+        },
         builder: (context, state) {
           return AnnotatedRegion<SystemUiOverlayStyle>(
             value: const SystemUiOverlayStyle(
@@ -62,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     pinned: true,
                     collapsedHeight: kToolbarHeight * 1.7,
                     backgroundColor: AppColor.backgroundColor,
-                    flexibleSpace: sectionSliverAppbar(),
+                    flexibleSpace: sectionSliverAppbar(state),
                   ),
                 ];
               },
@@ -76,17 +92,21 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget sectionBody() {
     return GridView.builder(
-        padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
+      padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+      ),
+      itemBuilder: (context, index) => Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Container(
+          color: AppColor.grayColor,
+          //  child: Center(child: Text(categories[index].name ?? '-')),
         ),
-        itemBuilder: (context, index) => Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: const ItemGridMenu(),
-            ));
+      ),
+    );
   }
 
-  FlexibleSpaceBar sectionSliverAppbar() {
+  FlexibleSpaceBar sectionSliverAppbar(HomeState state) {
     return FlexibleSpaceBar(
       collapseMode: CollapseMode.parallax,
       title: Container(
@@ -98,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             ItemTitleSection(title: "Most Popular", onTap: () {}),
             const SizedBox(height: 10),
-            sectionFilterCategory(),
+            sectionFilterCategory(state),
             const SizedBox(height: 16),
           ],
         ),
@@ -109,20 +129,46 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  SizedBox sectionFilterCategory() {
+  SizedBox sectionFilterCategory(HomeState state) {
     return SizedBox(
       height: 40,
       child: ListView.builder(
         shrinkWrap: true,
         scrollDirection: Axis.horizontal,
+        controller: scrollController,
         physics: const BouncingScrollPhysics(),
-        itemCount: 10,
+        itemCount: state.categories.length,
         itemBuilder: (context, index) {
-          return Container(
-            margin: EdgeInsets.only(
-                right: index == 9 ? 16 : 10, left: index == 0 ? 16 : 0),
-            width: 100,
-            color: Colors.amber,
+          return InkWell(
+            onTap: () => {
+              _homeBloc.add(SelectedCategoriesCHangeEvent(index)),
+              scrollController.animateTo(
+                index * 120,
+                duration: const Duration(milliseconds: 500),
+                curve: Curves.fastOutSlowIn,
+              )
+            },
+            child: Container(
+              margin: EdgeInsets.only(
+                  right: index == 9 ? 16 : 10, left: index == 0 ? 16 : 0),
+              width: 120,
+              decoration: BoxDecoration(
+                color: index == state.selectedCategory
+                    ? AppColor.primaryColor
+                    : Colors.transparent,
+                border: Border.all(color: AppColor.primaryColor, width: 1),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Center(
+                child: Text(
+                  state.categories[index].name ?? '-',
+                  style: AppFont.text13Bold.copyWith(
+                      color: index == state.selectedCategory
+                          ? AppColor.backgroundColor
+                          : AppColor.primaryColor),
+                ),
+              ),
+            ),
           );
         },
       ),
@@ -158,95 +204,94 @@ class _HomeScreenState extends State<HomeScreen> {
         physics: const NeverScrollableScrollPhysics(),
         children: List.generate(
           8,
-          (index) => const ItemGridMenu(),
+          (index) => ItemGridMenu(
+            menu: menu[index],
+            onTap: () {},
+          ),
         ),
       ),
     );
   }
 
   Widget sliderImage() {
-    return Stack(
-      children: [
-        CarouselSlider(
-          items: [
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: Colors.green,
+    return BlocBuilder<HomeBloc, HomeState>(
+      bloc: _homeBloc,
+      builder: (context, state) {
+        return Stack(
+          children: [
+            CarouselSlider(
+              items: state.banners
+                  .map((e) => Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16),
+                            image: DecorationImage(
+                              image: Image.asset(e).image,
+                              fit: BoxFit.cover,
+                            )),
+                      ))
+                  .toList(),
+              options: CarouselOptions(
+                height: 150.0,
+                aspectRatio: 16 / 9,
+                viewportFraction: 1,
+                initialPage: 0,
+                enableInfiniteScroll: true,
+                reverse: false,
+                autoPlay: true,
+                autoPlayInterval: const Duration(milliseconds: 6000),
+                autoPlayAnimationDuration: const Duration(milliseconds: 400),
+                autoPlayCurve: Curves.fastOutSlowIn,
+                enlargeCenterPage: true,
+                scrollDirection: Axis.horizontal,
+                onPageChanged: (index, reason) {
+                  _homeBloc.add(CarouselIndexChangeEvent(index));
+                },
               ),
             ),
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: Colors.red,
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: Colors.lightBlue,
+
+            //indicator
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: BlocBuilder<HomeBloc, HomeState>(
+                bloc: _homeBloc,
+                builder: (context, state) {
+                  return AnimatedContainer(
+                    duration: const Duration(milliseconds: 400),
+                    alignment: Alignment.center,
+                    height: 6,
+                    margin: const EdgeInsets.only(bottom: 12),
+                    width: 144,
+                    child: ListView.builder(
+                      itemCount: 3,
+                      scrollDirection: Axis.horizontal,
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return Container(
+                          //next dibikin animasi smooth indicator
+                          width: state.curentIndexCarousel == index ? 18 : 6,
+                          height: 6,
+                          margin: const EdgeInsets.symmetric(horizontal: 4.0),
+                          decoration: BoxDecoration(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(16)),
+                            color: (AppColor.backgroundColor).withValues(
+                                alpha: state.curentIndexCarousel == index
+                                    ? 1
+                                    : 0.6),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
               ),
             ),
           ],
-          options: CarouselOptions(
-            height: 150.0,
-            aspectRatio: 16 / 9,
-            viewportFraction: 1,
-            initialPage: 0,
-            enableInfiniteScroll: true,
-            reverse: false,
-            autoPlay: true,
-            autoPlayInterval: const Duration(milliseconds: 6000),
-            autoPlayAnimationDuration: const Duration(milliseconds: 400),
-            autoPlayCurve: Curves.fastOutSlowIn,
-            enlargeCenterPage: true,
-            scrollDirection: Axis.horizontal,
-            onPageChanged: (index, reason) {
-              _homeBloc.add(CarouselIndexChangeEvent(index));
-            },
-          ),
-        ),
-
-        //indicator
-        Positioned(
-          bottom: 0,
-          left: 0,
-          right: 0,
-          child: BlocBuilder<HomeBloc, HomeState>(
-            bloc: _homeBloc,
-            builder: (context, state) {
-              return Container(
-                alignment: Alignment.center,
-                height: 8,
-                margin: const EdgeInsets.only(bottom: 12),
-                width: 144,
-                child: ListView.builder(
-                  itemCount: 3,
-                  scrollDirection: Axis.horizontal,
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) {
-                    return Container(
-                      //next dibikin animasi smooth indicator
-                      width: 8,
-                      height: 8,
-                      margin: const EdgeInsets.symmetric(horizontal: 4.0),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: (Colors.white).withValues(
-                            alpha:
-                                state.curentIndexCarousel == index ? 1 : 0.6),
-                      ),
-                    );
-                  },
-                ),
-              );
-            },
-          ),
-        ),
-      ],
+        );
+      },
     );
   }
 
@@ -256,10 +301,26 @@ class _HomeScreenState extends State<HomeScreen> {
       child: BaseTextInput(
         textFieldController: _searchController,
         label: "search",
-        prefixIcon: Icons.search,
+        prefixWidget: Container(
+          height: 12,
+          width: 12,
+          padding: const EdgeInsets.all(12),
+          child: LottieBuilder.asset(
+            AppAssets.searchIcon,
+            repeat: false,
+            fit: BoxFit.cover,
+          ),
+        ),
         showIconPrefix: true,
         showIconSuffix: true,
-        suffixIcon: Icons.filter_list,
+        suffixWidget: InkWell(
+          onTap: () {},
+          borderRadius: const BorderRadius.only(
+              topRight: Radius.circular(16), bottomRight: Radius.circular(16)),
+          child: Container(
+              padding: const EdgeInsets.all(10),
+              child: SvgPicture.asset(AppAssets.filterIcon, height: 16)),
+        ),
       ),
     );
   }
@@ -288,9 +349,22 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "${AppUtils.greeting()} 👋",
-                  style: AppFont.text13Normal,
+                Row(
+                  children: [
+                    Text(
+                      AppUtils.greeting(),
+                      style: AppFont.text13Normal,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      "👋",
+                      style: AppFont.text13Bold,
+                    ).animate().shake(
+                          duration: const Duration(milliseconds: 600),
+                          offset: const Offset(3, -3),
+                          hz: 5,
+                        ),
+                  ],
                 ),
                 Text(
                   "Ucup",
