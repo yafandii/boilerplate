@@ -1,8 +1,11 @@
-import 'package:boilerplate/core/constant/app_string.dart';
-import 'package:boilerplate/ui/module/home.dart/home_screen.dart';
+import 'package:boilerplate/data/constant/app_string.dart';
+
+import 'package:boilerplate/injection.dart';
+import 'package:boilerplate/my_app.dart';
 import 'package:boilerplate/utils/flavor.dart';
 import 'package:boilerplate/utils/utilities.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 Future<FlavorConfig> _setupFlavor() async {
   final flavor = await AppUtils.flavorConfig();
@@ -13,6 +16,10 @@ Future<FlavorConfig> _setupFlavor() async {
   return flavor;
 }
 
-void main() {
-  runApp(const HomeScreen());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  _setupFlavor();
+  configureInjection('dev');
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  runApp(const MyApp());
 }

@@ -15,6 +15,7 @@ extension FlavorExtension on Flavor {
 }
 
 class FlavorConfig {
+  final String env;
   final String baseUrl;
   final Flavor flavor;
 
@@ -27,23 +28,27 @@ class FlavorConfig {
   }
 
   const FlavorConfig._({
+    required this.env,
     required this.baseUrl,
     required this.flavor,
   });
 
   FlavorConfig.prod()
       : this._(
+          env: 'prod',
           baseUrl: 'https://base-url.com', //fake url
           flavor: Flavor.production,
         );
 
   FlavorConfig.dev()
       : this._(
-          baseUrl: 'https://base-url.com', //fake url
+          env: 'dev',
+          baseUrl: 'https://base-url-dev.com', //fake url
           flavor: Flavor.development,
         );
 
   Map toJson() => {
+        'env': env,
         'baseUrl': baseUrl,
         'flavor': flavor,
       };
