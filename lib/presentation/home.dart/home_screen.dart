@@ -3,6 +3,7 @@ import 'package:boilerplate/data/constant/app_color.dart';
 import 'package:boilerplate/data/constant/app_font.dart';
 import 'package:boilerplate/data/constant/app_string.dart';
 import 'package:boilerplate/data/models/grid_menu_model.dart';
+import 'package:boilerplate/data/models/product_model.dart';
 import 'package:boilerplate/injection.dart';
 import 'package:boilerplate/presentation/home.dart/bloc/home_bloc.dart';
 import 'package:boilerplate/presentation/home.dart/widget/item_grid_menu.dart';
@@ -51,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
         listenWhen: (previous, current) =>
             previous.productStatus != current.productStatus ||
             previous.categories != current.categories ||
-            previous.productStatus != current.productStatus,
+            previous.products != current.products,
         listener: (context, state) {
           if (state.productStatus == FormzSubmissionStatus.failure) {
             //show warning error
@@ -82,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ];
               },
-              body: sectionBody(),
+              body: sectionBody(state.products),
             ),
           );
         },
@@ -90,17 +91,53 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget sectionBody() {
+  Widget sectionBody(List<Product>? products) {
     return GridView.builder(
       padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
+        childAspectRatio: .6,
       ),
-      itemBuilder: (context, index) => Padding(
+      itemCount: products?.length ?? 0,
+      itemBuilder: (context, index) => Container(
         padding: const EdgeInsets.all(8.0),
-        child: Container(
-          color: AppColor.grayColor,
-          //  child: Center(child: Text(categories[index].name ?? '-')),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                height: 160,
+                width: 160,
+                padding: const EdgeInsets.all(8.0),
+                decoration: BoxDecoration(
+                  color: AppColor.grayColor,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Image.network(
+                  products?[index].thumbnail ?? '',
+                  height: 150,
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Text(
+                products?[index].title ?? '-',
+                style: AppFont.text14Bold,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Text(
+                //dollar
+                "\$${products?[index].price ?? 0}",
+
+                style: AppFont.text13Normal,
+              ),
+            ),
+          ],
         ),
       ),
     );

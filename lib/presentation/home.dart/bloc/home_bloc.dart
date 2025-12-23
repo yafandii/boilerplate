@@ -33,6 +33,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         (r) => emit(state.copyWith(categories: r)));
 
     add(LoadImageBannerEvent());
+    add(GetProductsEvent());
   }
 
   FutureOr<void> _getProducts(
